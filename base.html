@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ t.app_name }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <header class="site-header">
+        <div class="brand">{{ t.app_name }}</div>
+        {% if logged_user %}
+        <nav class="main-nav">
+            <a href="{{ url_for('home') }}">{{ t.home }}</a>
+            <a href="{{ url_for('doctors') }}">{{ t.doctors }}</a>
+            <a href="{{ url_for('appointments') }}">{{ t.appointments }}</a>
+            <a href="{{ url_for('assistant') }}">{{ t.assistant }}</a>
+            <a href="{{ url_for('pharmacy') }}">{{ t.pharmacy }}</a>
+            <a href="{{ url_for('helpline') }}">{{ t.helpline }}</a>
+            <a href="{{ url_for('logout') }}">{{ t.logout }}</a>
+        </nav>
+        {% endif %}
+        <div class="lang-switch">
+            {% for code, label in available_languages.items() %}
+            <a class="{% if lang == code %}active-lang{% endif %}" href="{{ url_for('set_language', lang_code=code) }}">{{ label }}</a>
+            {% endfor %}
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-wrap">
+                {% for category, msg in messages %}
+                    <div class="flash flash-{{ category }}">{{ msg }}</div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <div class="voice-box">
+        <button id="voiceReadBtn" class="voice-btn">Read Page</button>
+        <button id="voiceCmdBtn" class="voice-btn">Voice Command</button>
+        <p class="voice-tip">Commands: home, doctors, appointments, assistant, pharmacy, helpline, logout</p>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

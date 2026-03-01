@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h1>Checkout</h1>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Medicine</th>
+                    <th>Qty</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in items %}
+                <tr>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.qty }}</td>
+                    <td>Rs {{ i.subtotal }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <h3>Total Amount: Rs {{ total }}</h3>
+
+    <form method="post" class="form-grid">
+        <label>Payment Method</label>
+        <select name="payment_method" required>
+            <option value="">Select method</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Credit/Debit Card</option>
+            <option value="NetBanking">Net Banking</option>
+            <option value="COD">Cash on Delivery</option>
+        </select>
+        <button type="submit">Pay Now</button>
+    </form>
+</section>
+{% endblock %}

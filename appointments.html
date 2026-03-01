@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h1>{{ t.appointments }}</h1>
+    <form method="post" class="form-grid">
+        <label>Select Doctor</label>
+        <select name="doctor_id" required>
+            <option value="">Choose doctor</option>
+            {% for d in doctors %}
+            <option value="{{ d['id'] }}">{{ d['name'] }} - {{ d['specialty'] }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Describe Your Issue</label>
+        <textarea name="issue" rows="3" required></textarea>
+
+        <label>Preferred Date</label>
+        <input type="date" name="preferred_date" required />
+
+        <button type="submit">Book Appointment</button>
+    </form>
+</section>
+
+<section class="card">
+    <h2>Your Appointment History</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Doctor</th>
+                    <th>Specialty</th>
+                    <th>Issue</th>
+                    <th>Preferred Date</th>
+                    <th>Requested At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for a in appointments %}
+                <tr>
+                    <td>{{ a['doctor_name'] }}</td>
+                    <td>{{ a['specialty'] }}</td>
+                    <td>{{ a['issue'] }}</td>
+                    <td>{{ a['preferred_date'] }}</td>
+                    <td>{{ a['created_at'][:19].replace('T', ' ') }}</td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">No appointments yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

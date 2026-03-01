@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <div class="row row-space">
+        <h1>Cart</h1>
+        <a class="btn-link" href="{{ url_for('pharmacy') }}">Continue Shopping</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Medicine</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Subtotal</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in items %}
+                <tr>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.qty }}</td>
+                    <td>Rs {{ i.price }}</td>
+                    <td>Rs {{ i.subtotal }}</td>
+                    <td><a href="{{ url_for('remove_from_cart', item_id=i.id) }}">Remove</a></td>
+                </tr>
+                {% else %}
+                <tr><td colspan="5">Your cart is empty.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <h3>Total: Rs {{ total }}</h3>
+    {% if items %}
+    <a class="btn-link" href="{{ url_for('checkout') }}">Proceed to Checkout</a>
+    {% endif %}
+</section>
+{% endblock %}

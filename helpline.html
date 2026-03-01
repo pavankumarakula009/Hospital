@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h1>{{ t.helpline }}</h1>
+    <p>Emergency support numbers available 24x7.</p>
+    <div class="grid two">
+        {% for c in contacts %}
+        <article class="mini-card">
+            <h3>{{ c.name }}</h3>
+            <p>{{ c.number }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <h1>{{ t.doctors }}</h1>
+    <div class="grid two">
+        {% for d in doctors %}
+        <article class="mini-card">
+            <h3>{{ d['name'] }}</h3>
+            <p><strong>Specialty:</strong> {{ d['specialty'] }}</p>
+            <p><strong>Availability:</strong> {{ d['availability'] }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

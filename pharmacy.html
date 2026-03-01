@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+    <div class="row row-space">
+        <h1>{{ t.pharmacy }}</h1>
+        <a class="btn-link" href="{{ url_for('cart') }}">View Cart</a>
+    </div>
+    <form method="get" class="search-row">
+        <input type="text" name="q" value="{{ query }}" placeholder="Search medicines by name or use" />
+        <button type="submit">{{ t.search }}</button>
+    </form>
+    <div class="grid two">
+        {% for p in products %}
+        <article class="mini-card pharma-card">
+            <img class="medicine-image" src="{{ p.image }}" alt="{{ p.name }} image" loading="lazy" />
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.uses }}</p>
+            <p><strong>Price:</strong> Rs {{ p.price }}</p>
+            <a class="btn-link" href="{{ url_for('add_to_cart', item_id=p.id) }}">Add to Cart</a>
+        </article>
+        {% else %}
+        <p>No medicines found.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
